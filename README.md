@@ -2,6 +2,8 @@
 
 An e-commerce storefront built with **Next.js 15 (App Router)**, **React 19**, and **PostgreSQL**. Work in progress.
 
+**Live demo:** [store-next-js-hazel.vercel.app](https://store-next-js-hazel.vercel.app)
+
 ## Features so far
 
 - Home page with the latest products, fetched on the server
