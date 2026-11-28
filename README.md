@@ -1,49 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prostore
 
-## Getting Started
+An e-commerce storefront built with **Next.js 15 (App Router)**, **React 19**, and **PostgreSQL**. Work in progress.
 
-First, run the development server:
+## Features so far
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Home page with the latest products, fetched on the server
+- Product details page with an image gallery, price, stock, and rating
+- Light and dark mode
+- Typed data layer with Prisma on a serverless Postgres database (Neon)
+- Product schema validation with Zod
+- Seed script with sample products
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Next.js 15 · React 19 · TypeScript · Prisma · PostgreSQL (Neon) · Tailwind CSS · shadcn/ui (Radix UI) · Zod · Lucide icons
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run locally
 
-## Learn More
+1. Clone the repo and install dependencies:
+   ```bash
+   git clone https://github.com/reemsh2000/store-nextJs.git
+   cd store-nextJs
+   npm install
+   ```
+2. Add a `.env` file with your Postgres connection string:
+   ```bash
+   DATABASE_URL="postgresql://user:password@host/db"
+   NEXT_PUBLIC_APP_NAME="Prostore"
+   NEXT_PUBLIC_SERVER_URL="http://localhost:3000"
+   ```
+3. Create the tables, seed sample products, and start the dev server:
+   ```bash
+   npx prisma migrate dev
+   npx tsx ./db/seed.ts
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-
-
-
-
- - npx prisma migrate dev --name init  -> to init migration 
- - npx prisma migrate reset -> reset migration
- - npx prisma studio  -> to run prisma studio 
-
-
---------
-write seed.ts in db folder  then run npx tsx ./db/seed
+By [Reem Shamia](https://www.linkedin.com/in/reem-shamia/)
